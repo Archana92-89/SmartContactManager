@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"
+xmlns:th="http://www.thymeleaf.org"
+th:replace="~{base :: layout(~{::section})}">
+
+<head>
+<meta charset="UTF-8">
+<title>Signup Page</title>
+</head>
+
+<body>
+
+<section>
+<div class="container">
+<div class="row">
+<div class="col-md-6 offset-md-3">
+
+<div class="my-card mt-3 p-3">
+
+<div class="container text-center">
+<img style="width:80px;" th:src="@{/img/membership.png}" alt=""/>
+</div>
+
+<h1 class="text-center">Register Here!!</h1>
+
+<!-- Success / Error Message -->
+<div th:if="${message}" class="alert alert-info text-center">
+<span th:text="${message}"></span>
+</div>
+
+<form th:action="@{/do_register}" method="post" th:object="${user}">
+
+<!-- Name field -->
+<div class="form-group">
+<label for="name_field">Your Name</label>
+
+<input type="text"
+class="form-control"
+id="name_field"
+placeholder="Enter here"
+th:field="*{name}" />
+
+<div class="text-danger"
+th:if="${#fields.hasErrors('name')}"
+th:errors="*{name}">
+</div>
+
+</div>
+
+<!-- Email field -->
+<div class="form-group">
+<label for="email_field">Your Email</label>
+
+<input type="email"
+class="form-control"
+id="email_field"
+placeholder="Enter here"
+th:field="*{email}" />
+
+<div class="text-danger"
+th:if="${#fields.hasErrors('email')}"
+th:errors="*{email}">
+</div>
+
+</div>
+
+<!-- Password field -->
+<div class="form-group">
+<label for="password_field">Your Password</label>
+
+<input type="password"
+class="form-control"
+id="password_field"
+placeholder="Enter here"
+th:field="*{password}" />
+
+<div class="text-danger"
+th:if="${#fields.hasErrors('password')}"
+th:errors="*{password}">
+</div>
+
+</div>
+
+<!-- About field -->
+<div class="form-group">
+<label for="about">About</label>
+
+<textarea
+class="form-control"
+id="about"
+rows="5"
+placeholder="Enter something about yourself..."
+th:field="*{about}">
+</textarea>
+
+</div>
+
+<!-- Terms and condition -->
+<div class="form-group form-check">
+
+<input type="checkbox"
+class="form-check-input"
+id="agreement"
+name="agreement"
+required>
+
+<label for="agreement" class="form-check-label">
+Accept Terms & Conditions
+</label>
+
+</div>
+
+<!-- Buttons -->
+<div class="container text-center">
+
+<button type="submit" class="btn bg-primary text-white btn-block">
+Submit
+</button>
+
+<button type="reset" class="btn btn-warning btn-block">
+Reset
+</button>
+
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</body>
+</html> 

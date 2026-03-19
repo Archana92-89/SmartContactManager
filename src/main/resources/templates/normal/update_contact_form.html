@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Update Contact</title>
+</head>
+<body>
+
+<h2>Update Contact</h2>
+
+<form th:action="@{/user/process-update}" method="post" th:object="${contact}">
+
+    <input type="hidden" th:field="*{cId}" />
+
+    <input type="text" th:field="*{name}" placeholder="Name" />
+    <input type="text" th:field="*{nickname}" placeholder="Nickname" />
+    <input type="text" th:field="*{phone}" placeholder="Phone" />
+    <input type="email" th:field="*{email}" placeholder="Email" />
+    <input type="text" th:field="*{work}" placeholder="Work" />
+
+    <button type="submit">Update Contact</button>
+
+</form>
+
+</body>
+</html>
